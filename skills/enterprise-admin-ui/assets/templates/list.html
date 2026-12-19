@@ -312,7 +312,17 @@
     if (!e.target.checked) ui.allMatching = false;
     render();
   });
-  $('rows').addEventListener('change', (e) => { const c = e.target.closest('[data-select]'); if (c) { c.checked ? ui.selected.add(c.dataset.select) : ui.selected.delete(c.dataset.select); ui.allMatching = false; render(); } });
+  $('rows').addEventListener('change', (e) => {
+    const checkbox = e.target.closest('[data-select]');
+    if (!checkbox) return;
+    const id = checkbox.dataset.select;
+    const hadFocus = checkbox === document.activeElement;
+    checkbox.checked ? ui.selected.add(id) : ui.selected.delete(id);
+    ui.allMatching = false;
+    render();
+    // Rendering replaces the rows. Restore keyboard focus to the same order, not the page.
+    if (hadFocus) $('rows').querySelector(`[data-select="${CSS.escape(id)}"]`)?.focus();
+  });
   $('bulk-all').addEventListener('click', () => { ui.allMatching = true; render(); });
   $('bulk-clear').addEventListener('click', () => { ui.selected.clear(); ui.allMatching = false; render(); });
   $('page-size').addEventListener('change', (e) => { ui.size = Number(e.target.value); ui.page = 1; render(); });
