@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- Keep keyboard focus within the confirmation dialogs in the list, form and detail templates, with the background page inactive while the dialog is open. On cancellation, restore focus to the button that opened the dialog.
+
 ## [0.8.0] — 2026-12-13
 
 Icons that follow the project, an Angular Material section, a Codex plugin that installs, and seven new locale profiles (en-GB, de-DE, zh-CN, pt-BR, fr-FR, ko-KR, ja-JP). Not re-measured on the benchmark.
